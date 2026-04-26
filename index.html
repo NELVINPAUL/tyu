@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock Pro</title>
+
+    <style>
+    /* Made By NelvinPaul */
+
+    body{
+        background-color: grey;
+    }
+
+    #test{
+        text-align:center;
+        font-family:serif;
+        color:white;
+        letter-spacing:2px;
+        font-size:70px;
+        text-shadow:5px 3px 25px white;
+        padding:5px;
+        border-radius:30px;
+    }
+
+    #text{
+        text-align:center;
+        color:white;
+        letter-spacing:3px;
+    }
+
+    #ttt{
+        color:white;
+        text-align:center;
+        padding:5px;
+        font-family:serif;
+        border-radius:30px;
+    }
+
+    #all{
+        padding:5px;
+        border:5px solid lightskyblue;
+        border-radius:30px;
+    }
+    </style>
+</head>
+
+<body>
+
+<form id="all">
+    <div id="test">Loading...</div>
+    <div id="ttt"></div>
+</form>
+
+<p id="text">Made by NelvinPaul</p>
+
+<script>
+// Digital Clock
+
+window.onload = function(){
+    printTime();
+};
+
+function printTime() {
+    var d = new Date();
+
+    var hours = d.getHours();
+    var mins = d.getMinutes();
+    var secs = d.getSeconds();
+    var day = d.getDay();
+    var date = d.getDate();
+    var month = d.getMonth() + 1;
+    var year = d.getFullYear();
+
+    // day name
+    var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    day = days[day];
+
+    // add leading zero
+    if(hours < 10) hours = "0" + hours;
+    if(mins < 10) mins = "0" + mins;
+    if(secs < 10) secs = "0" + secs;
+
+    document.getElementById("test").innerHTML = hours + ":" + mins + ":" + secs;
+    document.getElementById("ttt").innerHTML = day + ", " + date + "." + month + "." + year;
+}
+
+// update every second
+setInterval(printTime, 1000);
+</script>
+
+</body>
+</html>
